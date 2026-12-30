@@ -1,4 +1,3 @@
-
 name: TicketRouter CI
 
 on:
@@ -73,7 +72,6 @@ jobs:
       - name: Build frontend
         run: npm run build
 
-  
   docker-build-push:
     name: Build and publish Docker image
     runs-on: ubuntu-latest
@@ -93,7 +91,8 @@ jobs:
           gh release download model-v1.0.0 \
             --repo "$GITHUB_REPOSITORY" \
             --pattern "ticketrouter-model-v1.zip" \
-            --dir release
+            --dir release \
+            --clobber
 
       - name: Extract production model
         run: |
@@ -122,4 +121,3 @@ jobs:
           tags: |
             ghcr.io/supriya-x9/ticketrouter:latest
             ghcr.io/supriya-x9/ticketrouter:${{ github.sha }}
-
